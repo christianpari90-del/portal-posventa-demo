@@ -1,0 +1,20 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f5f8;
+  color: #14213d;
+  font:
+    1rem/1.5 'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid #1d6fd1;
+  outline-offset: 2px;
+}

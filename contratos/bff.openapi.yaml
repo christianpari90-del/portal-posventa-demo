@@ -1,0 +1,133 @@
+openapi: 3.0.3
+info:
+  title: BFF del portal de posventa (demostración)
+  version: 1.0.0
+  description: >
+    Contrato entre la pantalla en Angular y el BFF en Java. Es la fuente de verdad: de aquí se generan la interfaz del
+    controlador en Java y los tipos de TypeScript.
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: Clientes
+paths:
+  /api/clientes/{clienteId}/resumen:
+    get:
+      tags: [Clientes]
+      operationId: obtenerResumen
+      summary: Junta líneas, recibos, reclamos y la próxima visita de un cliente
+      description: >
+        Si un servicio falla o tarda demasiado, su sección llega con estado NO_DISPONIBLE y el resto se responde igual.
+      parameters:
+        - $ref: '#/components/parameters/ClienteId'
+      responses:
+        '200':
+          description: Resumen, completo o con secciones no disponibles
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResumenCliente' }
+        '400': { $ref: '#/components/responses/Problema' }
+        '404': { $ref: '#/components/responses/Problema' }
+  /api/clientes/{clienteId}/visitas:
+    get:
+      tags: [Clientes]
+      operationId: listarVisitas
+      summary: Visitas técnicas del cliente (las usa el micro frontend de visitas)
+      parameters:
+        - $ref: '#/components/parameters/ClienteId'
+      responses:
+        '200':
+          description: Visitas, de la más próxima a la más lejana
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Visita' }
+        '400': { $ref: '#/components/responses/Problema' }
+        '503': { $ref: '#/components/responses/Problema' }
+components:
+  parameters:
+    ClienteId:
+      name: clienteId
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[0-9]{1,10}$', example: '1001' }
+  responses:
+    Problema:
+      description: Error en formato RFC 9457
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problema' }
+  schemas:
+    EstadoSeccion:
+      type: string
+      enum: [OK, NO_DISPONIBLE]
+    ResumenCliente:
+      type: object
+      required: [clienteId, lineas, recibos, reclamos, visitas]
+      properties:
+        clienteId: { type: string }
+        lineas: { $ref: '#/components/schemas/SeccionLineas' }
+        recibos: { $ref: '#/components/schemas/SeccionRecibos' }
+        reclamos: { $ref: '#/components/schemas/SeccionReclamos' }
+        visitas: { $ref: '#/components/schemas/SeccionVisitas' }
+    SeccionLineas:
+      type: object
+      required: [estado, datos]
+      properties:
+        estado: { $ref: '#/components/schemas/EstadoSeccion' }
+        datos: { type: array, items: { $ref: '#/components/schemas/Linea' } }
+    SeccionRecibos:
+      type: object
+      required: [estado, datos]
+      properties:
+        estado: { $ref: '#/components/schemas/EstadoSeccion' }
+        datos: { type: array, items: { $ref: '#/components/schemas/Recibo' } }
+    SeccionReclamos:
+      type: object
+      required: [estado, datos]
+      properties:
+        estado: { $ref: '#/components/schemas/EstadoSeccion' }
+        datos: { type: array, items: { $ref: '#/components/schemas/Reclamo' } }
+    SeccionVisitas:
+      type: object
+      required: [estado, datos]
+      properties:
+        estado: { $ref: '#/components/schemas/EstadoSeccion' }
+        datos: { type: array, items: { $ref: '#/components/schemas/Visita' } }
+    Linea:
+      type: object
+      required: [numero, plan, activa]
+      properties:
+        numero: { type: string }
+        plan: { type: string }
+        activa: { type: boolean }
+    Recibo:
+      type: object
+      required: [id, periodo, monto, pagado]
+      properties:
+        id: { type: string }
+        periodo: { type: string, example: 2026-11 }
+        monto: { type: number, example: 89.9 }
+        pagado: { type: boolean }
+    Reclamo:
+      type: object
+      required: [id, motivo, estado]
+      properties:
+        id: { type: string }
+        motivo: { type: string }
+        estado: { type: string, enum: [ABIERTO, EN_REVISION, CERRADO] }
+    Visita:
+      type: object
+      required: [id, fecha, motivo, tecnico]
+      properties:
+        id: { type: string }
+        fecha: { type: string, format: date }
+        motivo: { type: string }
+        tecnico: { type: string }
+    Problema:
+      type: object
+      required: [title, status]
+      properties:
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }

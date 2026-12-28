@@ -1,0 +1,24 @@
+<section aria-labelledby="titulo-visitas">
+  <h2 id="titulo-visitas">Visitas técnicas</h2>
+
+  @if (visitas.isLoading()) {
+    <p role="status">Cargando visitas…</p>
+  } @else if (visitas.error()) {
+    <div class="aviso" role="alert">
+      <p>No pudimos cargar las visitas. El resto del portal sigue funcionando.</p>
+      <button type="button" (click)="visitas.reload()">Reintentar</button>
+    </div>
+  } @else if (visitas.hasValue()) {
+    <ol>
+      @for (visita of visitas.value(); track visita.id) {
+        <li>
+          <time [attr.datetime]="visita.fecha">{{ visita.fecha | date: 'dd/MM/yyyy' }}</time>
+          <span class="motivo">{{ visita.motivo }}</span>
+          <span class="tecnico">{{ visita.tecnico }}</span>
+        </li>
+      } @empty {
+        <li class="vacio">Este cliente no tiene visitas programadas.</li>
+      }
+    </ol>
+  }
+</section>

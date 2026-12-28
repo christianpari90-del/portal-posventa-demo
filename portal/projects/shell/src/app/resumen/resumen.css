@@ -1,0 +1,42 @@
+.secciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+}
+
+li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid #e3e8ee;
+}
+
+small {
+  display: block;
+  color: #4a5a70;
+  font-size: 0.875rem;
+}
+
+strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pendiente {
+  color: #9a3412;
+}
+
+.tiempo {
+  margin: 1rem 0 0;
+  color: #4a5a70;
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  margin: 0;
+  padding: 1rem;
+  border-left: 4px solid #b91c1c;
+  background: #fef1f1;
+}

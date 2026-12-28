@@ -1,0 +1,9 @@
+server.port: 8080
+spring:
+  application.name: bff
+  threads.virtual.enabled: true
+  mvc.problemdetails.enabled: true
+servicios:
+  url: http://localhost:8081
+  espera-conexion: 300ms
+  espera-respuesta: 800ms

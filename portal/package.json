@@ -1,0 +1,50 @@
+{
+  "name": "portal-posventa",
+  "version": "1.0.0",
+  "scripts": {
+    "ng": "ng",
+    "contrato": "npx -y openapi-typescript@7.13.0 ../contratos/bff.openapi.yaml -o projects/contrato/esquema.ts",
+    "start:visitas": "ng serve visitas",
+    "start:shell": "ng serve shell",
+    "build": "ng build visitas && ng build shell",
+    "test": "ng test visitas --no-watch && ng test shell --no-watch",
+    "formato": "prettier --check projects"
+  },
+  "private": true,
+  "packageManager": "npm@11.11.0",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "es-module-shims": "^2.8.0"
+  },
+  "devDependencies": {
+    "@angular-architects/native-federation": "^22.3.3",
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "node": "^24.24.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "@softarc/native-federation-orchestrator": "^4.11.0",
+    "vitest": "^5.0.0",
+    "jsdom": "^28.0.0"
+  },
+  "prettier": {
+    "printWidth": 110,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  }
+}

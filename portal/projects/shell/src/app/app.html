@@ -1,0 +1,11 @@
+<header>
+  <a class="marca" routerLink="/">Portal de posventa</a>
+  <form role="search" (submit)="buscar($event, cliente.value)">
+    <label for="cliente">Número de cliente</label>
+    <input #cliente id="cliente" inputmode="numeric" autocomplete="off" placeholder="1001" />
+    <button type="submit">Buscar</button>
+  </form>
+</header>
+<main>
+  <router-outlet />
+</main>

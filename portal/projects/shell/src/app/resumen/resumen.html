@@ -1,0 +1,63 @@
+@if (mensajeDeError(); as mensaje) {
+  <p class="error" role="alert">{{ mensaje }}</p>
+} @else if (resumen.hasValue()) {
+  @let r = resumen.value().datos;
+  <div class="secciones" [attr.aria-busy]="resumen.isLoading()">
+    <pos-seccion titulo="Líneas" [estado]="r.lineas.estado" [vacia]="!r.lineas.datos.length">
+      @for (linea of r.lineas.datos; track linea.numero) {
+        <li>
+          <span
+            >{{ linea.numero }}<small>{{ linea.plan }}</small></span
+          >
+          <strong>{{ linea.activa ? 'Activa' : 'Suspendida' }}</strong>
+        </li>
+      }
+    </pos-seccion>
+
+    <pos-seccion titulo="Recibos" [estado]="r.recibos.estado" [vacia]="!r.recibos.datos.length">
+      @for (recibo of r.recibos.datos; track recibo.id) {
+        <li>
+          <span
+            >{{ recibo.periodo }}<small>S/ {{ recibo.monto.toFixed(2) }}</small></span
+          >
+          <strong [class.pendiente]="!recibo.pagado">{{ recibo.pagado ? 'Pagado' : 'Pendiente' }}</strong>
+        </li>
+      }
+    </pos-seccion>
+
+    <pos-seccion titulo="Reclamos" [estado]="r.reclamos.estado" [vacia]="!r.reclamos.datos.length">
+      @for (reclamo of r.reclamos.datos; track reclamo.id) {
+        <li>
+          <span
+            >{{ reclamo.motivo }}<small>{{ reclamo.id }}</small></span
+          >
+          <strong>{{
+            reclamo.estado === 'EN_REVISION'
+              ? 'En revisión'
+              : reclamo.estado === 'ABIERTO'
+                ? 'Abierto'
+                : 'Cerrado'
+          }}</strong>
+        </li>
+      }
+    </pos-seccion>
+
+    <pos-seccion titulo="Próxima visita" [estado]="r.visitas.estado" [vacia]="!r.visitas.datos.length">
+      @for (visita of r.visitas.datos.slice(0, 1); track visita.id) {
+        <li>
+          <span
+            >{{ visita.motivo }}<small>{{ visita.tecnico }}</small></span
+          >
+          <strong>{{ visita.fecha | date: 'dd/MM/yyyy' }}</strong>
+        </li>
+      }
+    </pos-seccion>
+  </div>
+  <p class="tiempo" role="status">
+    {{ resumen.isLoading() ? 'Actualizando…' : 'El BFF respondió en ' + resumen.value().ms + ' ms.' }}
+  </p>
+} @else {
+  <p role="status">Cargando el cliente…</p>
+}
+
+<pos-simulador (cambio)="resumen.reload()" />

@@ -1,0 +1,8 @@
+target/
+node_modules/
+dist/
+.angular/
+*.log
+.idea/
+.vscode/
+portal/src-generado/
