@@ -4,7 +4,7 @@ Un asesor abre la ficha de un cliente y ve sus líneas, recibos, reclamos y visi
 microservicio distinto. Un **BFF en Java** las pide a la vez y responde en una sola llamada; la pantalla es **Angular** y
 la pestaña de visitas es un **micro frontend** que se publica por separado.
 
-> **Qué es y qué no es.** Es un proyecto de demostración, hecho en diciembre de 2026 con ayuda de IA (Claude Code). No es
+> **Qué es y qué no es.** Es un proyecto de demostración de diciembre de 2026. El código lo escribió una IA (Claude Code). No es
 > un trabajo para un cliente ni está en producción. Los datos son inventados y los cuatro microservicios son simulados.
 
 ![Resumen de un cliente con la sección de recibos no disponible](docs/resumen-con-falla.png)
