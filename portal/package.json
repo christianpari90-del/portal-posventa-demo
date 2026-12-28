@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "ng": "ng",
-    "contrato": "npx -y openapi-typescript@7.13.0 ../contratos/bff.openapi.yaml -o projects/contrato/esquema.ts",
+    "contrato": "npx -y openapi-typescript@7.13.0 ../contratos/bff.openapi.yaml -o projects/contrato/esquema.ts && prettier --write projects/contrato",
     "start:visitas": "ng serve visitas",
     "start:shell": "ng serve shell",
     "build": "ng build visitas && ng build shell",
